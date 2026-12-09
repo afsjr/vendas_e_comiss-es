@@ -2,7 +2,7 @@
 
 import { useUser } from '@/hooks/useUser';
 import { supabase } from '@/lib/supabase';
-import { LayoutDashboard, Users, UserPlus, FileText, ShieldCheck, Wallet, LogOut, Loader2, Sparkles, Menu, X, Columns3, Settings, GraduationCap, ClipboardCheck, Contact, BarChart3 } from 'lucide-react';
+import { LayoutDashboard, Users, UserPlus, FileText, ShieldCheck, Wallet, LogOut, Loader2, Sparkles, Menu, X, Columns3, Settings, GraduationCap, ClipboardCheck, Contact, BarChart3, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -85,6 +85,19 @@ export default function DashboardLayout({ children, title, subtitle }: { childre
               </Link>
             )
           })}
+
+          <div className="pt-3 mt-3 border-t border-white/5">
+            <a
+              href={role ? `/guia-perfis.html?perfil=${encodeURIComponent(role)}` : '/guia-perfis.html'}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20"
+            >
+              <BookOpen className="w-5 h-5" />
+              Guia de Uso
+            </a>
+          </div>
         </nav>
 
         {/* User Footer */}

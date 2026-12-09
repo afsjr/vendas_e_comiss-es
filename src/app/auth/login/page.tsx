@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
-import { Mail, Lock, ArrowRight, ShieldCheck, TrendingUp, Sparkles, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, ArrowRight, ShieldCheck, TrendingUp, Sparkles, Eye, EyeOff, BookOpen } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -164,6 +164,18 @@ export default function LoginPage() {
               {!loading && <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
             </button>
           </form>
+
+          <div className="mt-6 pt-6 border-t border-white/10">
+            <a
+              href="/guia-perfis.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-900/50 hover:bg-slate-800/70 border border-white/10 hover:border-rose-500/30 transition-all"
+            >
+              <BookOpen className="w-4 h-4 text-rose-400" />
+              Guia de Uso por Perfil
+            </a>
+          </div>
         </div>
       </div>
     </div>

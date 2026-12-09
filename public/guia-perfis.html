@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SalesCore — Guia de Uso por Perfil</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #111c33;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --rose: #f43f5e;
+      --rose-dark: #e11d48;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --violet: #a78bfa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% 0%, rgba(225, 29, 72, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(16, 185, 129, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      margin-bottom: 24px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      color: #fda4af;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      line-height: 1.2;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 0.98rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.28);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 32px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .step-actors {
+      font-size: 0.78rem;
+      color: var(--emerald);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .step-card code {
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: #f8fafc;
+    }
+
+    /* Filter bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 28px 0 20px;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .pill.active {
+      background: var(--rose-dark);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.3);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.8);
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--rose);
+    }
+
+    /* Profile Sections */
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .profile-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .profile-card.hidden {
+      display: none;
+    }
+
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .role-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .role-GESTOR { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.32); }
+    .role-VENDEDOR { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .role-SECRETARIA { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .role-AUDITOR { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .role-FINANCEIRO { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.32); }
+
+    .current-role-tag {
+      display: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .current-role-tag.visible {
+      display: inline-flex;
+    }
+
+    .profile-summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .task-item {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .task-item.hidden {
+      display: none;
+    }
+
+    .task-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .task-head strong {
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    .route-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .task-item p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Matrix Table */
+    .table-wrap {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 760px;
+    }
+
+    thead {
+      background: rgba(2, 6, 23, 0.75);
+      color: var(--muted);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    tbody tr.hidden {
+      display: none;
+    }
+
+    .tag-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .tag-partial {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .tag-none {
+      color: var(--subtle);
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .empty-msg.visible {
+      display: block;
+    }
+
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .toolbar, .header-actions { display: none !important; }
+      .header, .step-card, .profile-card, .task-item, .table-wrap {
+        background: #fff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+      .profile-card.hidden { display: block !important; }
+      h1, h2, h3, strong { color: #0f172a !important; }
+      .subtitle, .profile-summary, .task-item p, .step-card p { color: #334155 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <div class="brand-badge">SalesCore · Guia de Consulta</div>
+        <h1>Como usar o sistema em cada perfil</h1>
+        <p class="subtitle">
+          Manual rápido das 14 seções do SalesCore para os 5 perfis de acesso:
+          <strong>Gestor</strong>, <strong>Vendedor</strong>, <strong>Secretaria</strong>, <strong>Auditor</strong> e <strong>Financeiro</strong>.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Imprimir / PDF</button>
+        <a href="/auth/login" class="btn btn-primary">Ir para o Login</a>
+      </div>
+    </header>
+
+    <h2 class="section-title">Fluxo da venda até o pagamento da comissão</h2>
+    <section class="pipeline">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Venda e Cadastro</h3>
+        <div class="step-actors">Vendedor · Secretaria · Gestor</div>
+        <p>Registra aluno, curso, data de início e comprovante. A venda entra como <code>PENDENTE_VALIDACAO</code>.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Auditoria</h3>
+        <div class="step-actors">Auditor · Gestor</div>
+        <p>Confere os documentos e aprova (<code>APROVADA</code>), devolve para ajuste (<code>DEVOLVIDA_AJUSTE</code>) ou cancela.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Pós-Venda · Contrato</h3>
+        <div class="step-actors">Secretaria</div>
+        <p>Anexa o contrato assinado em PDF e envia ao Financeiro (<code>AGUARDANDO_FINANCEIRO</code>).</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Pós-Venda · Cobrança</h3>
+        <div class="step-actors">Financeiro</div>
+        <p>Emite/registra o boleto (<code>AGUARDANDO_PAGAMENTO_1M</code>) e confirma a 1ª mensalidade com comprovante.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <h3>Consolidado e Baixa</h3>
+        <div class="step-actors">Financeiro · Auditor · Gestor</div>
+        <p>Acompanha a matriz mensal no Consolidado e registra o pagamento das comissões (alerta a partir do dia 22).</p>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="pills" id="rolePills">
+        <button type="button" class="pill active" data-role="TODOS">Todos os perfis</button>
+        <button type="button" class="pill" data-role="GESTOR">Gestor</button>
+        <button type="button" class="pill" data-role="VENDEDOR">Vendedor</button>
+        <button type="button" class="pill" data-role="SECRETARIA">Secretaria</button>
+        <button type="button" class="pill" data-role="AUDITOR">Auditor</button>
+        <button type="button" class="pill" data-role="FINANCEIRO">Financeiro</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Buscar seção, ação ou perfil..." />
+      </div>
+    </div>
+
+    <h2 class="section-title">O que cada perfil faz no sistema</h2>
+    <section class="profiles-grid" id="profilesGrid">
+
+      <!-- GESTOR -->
+      <article class="profile-card" data-role="GESTOR">
+        <div class="profile-header">
+          <div class="profile-title-wrap">
+            <span class="role-badge role-GESTOR">GESTOR</span>
+            <span class="current-role-tag" data-current-for="GESTOR">Seu perfil atual</span>
+          </div>
+          <p class="profile-summary">Administração geral da operação, cadastros, auditoria, pré-auditoria de repasses, consolidado e configurações.</p>
+        </div>
+        <div class="tasks-grid">
+          <div class="task-item"><div class="task-head"><strong>Visão Geral</strong><span class="route-chip">/dashboard</span></div><p>Acompanha métricas da escola inteira: funil, categorias, comparativo entre vendedores e volume acumulado.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Vendas e Alunos</strong><span class="route-chip">/vendas/novo · /alunos</span></div><p>Registra vendas, cadastra alunos (ou via Cadastro Unificado) e pode editar/corrigir dados completos de alunos.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Auditoria e Pós-Venda</strong><span class="route-chip">/auditoria · /postvenda</span></div><p>Valida vendas pendentes (aprova, devolve ou cancela) e acompanha a fila de validação no Pós-Venda.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Pré-auditoria</strong><span class="route-chip">/pre-auditoria</span></div><p>Envia relatórios de repasse, concilia CPFs (apareceu, não apareceu ou ambíguo) e confirma repasses.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Consolidado e Comissões</strong><span class="route-chip">/consolidado · /comissoes</span></div><p>Consulta comissão vendida por vendedor/mês e por situação, exporta CSV e dá baixa em pagamentos em lote.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Cursos e Usuários</strong><span class="route-chip">/admin/cursos · /admin/usuarios</span></div><p>Cadastra/edita cursos e regras de comissão, cria contas e define o perfil de cada usuário.</p></div>
+        </div>
+      </article>
+
+      <!-- VENDEDOR -->
+      <article class="profile-card" data-role="VENDEDOR">
+        <div class="profile-header">
+          <div class="profile-title-wrap">
+            <span class="role-badge role-VENDEDOR">VENDEDOR</span>
+            <span class="current-role-tag" data-current-for="VENDEDOR">Seu perfil atual</span>
+          </div>
+          <p class="profile-summary">Foco comercial: cadastrar alunos, lançar vendas, corrigir devoluções e acompanhar suas comissões.</p>
+        </div>
+        <div class="tasks-grid">
+          <div class="task-item"><div class="task-head"><strong>Visão Geral</strong><span class="route-chip">/dashboard</span></div><p>Exibe apenas os próprios números: vendas realizadas, status e comissões no período selecionado.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Cadastro Unificado</strong><span class="route-chip">/cadastro-unificado</span></div><p>Fluxo rápido: cadastra o aluno (ou localiza pelo CPF) e já lança a venda com comprovante na mesma tela.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Novo Aluno e Nova Venda</strong><span class="route-chip">/alunos/novo · /vendas/novo</span></div><p>Permite cadastrar o aluno separadamente e depois vincular novas vendas ao cadastro existente.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Alunos</strong><span class="route-chip">/alunos</span></div><p>Consulta a lista de alunos em modo básico (sem edição cadastral completa).</p></div>
+          <div class="task-item"><div class="task-head"><strong>Minhas Vendas</strong><span class="route-chip">/minhas-vendas</span></div><p>Acompanha o andamento de cada venda e reenvia comprovante/resposta quando devolvida para ajuste.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Carteira</strong><span class="route-chip">/carteira</span></div><p>Consulta saldo já pago, valor liberado a receber e histórico individual de comissões.</p></div>
+        </div>
+      </article>
+
+      <!-- SECRETARIA -->
+      <article class="profile-card" data-role="SECRETARIA">
+        <div class="profile-header">
+          <div class="profile-title-wrap">
+            <span class="role-badge role-SECRETARIA">SECRETARIA</span>
+            <span class="current-role-tag" data-current-for="SECRETARIA">Seu perfil atual</span>
+          </div>
+          <p class="profile-summary">Atendimento e formalização: apoia cadastros e cuida do envio de contratos assinados no Pós-Venda.</p>
+        </div>
+        <div class="tasks-grid">
+          <div class="task-item"><div class="task-head"><strong>Visão Geral</strong><span class="route-chip">/dashboard</span></div><p>Acompanha as vendas e indicadores vinculados ao próprio usuário.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Cadastro Unificado</strong><span class="route-chip">/cadastro-unificado</span></div><p>Cadastra aluno (ou reutiliza por CPF) e registra venda com comprovante em etapa única.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Alunos e Minhas Vendas</strong><span class="route-chip">/alunos · /minhas-vendas</span></div><p>Consulta alunos em modo básico, acompanha status das vendas e responde devoluções da auditoria.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Pós-Venda · Contratos</strong><span class="route-chip">/postvenda</span></div><p>Atua nas vendas aprovadas pela auditoria: anexa contrato PDF e envia ao Financeiro, devolve ao Vendedor ou cancela.</p></div>
+        </div>
+      </article>
+
+      <!-- AUDITOR -->
+      <article class="profile-card" data-role="AUDITOR">
+        <div class="profile-header">
+          <div class="profile-title-wrap">
+            <span class="role-badge role-AUDITOR">AUDITOR</span>
+            <span class="current-role-tag" data-current-for="AUDITOR">Seu perfil atual</span>
+          </div>
+          <p class="profile-summary">Conferência documental e conformidade das vendas antes da liberação para contrato e pagamento.</p>
+        </div>
+        <div class="tasks-grid">
+          <div class="task-item"><div class="task-head"><strong>Visão Geral</strong><span class="route-chip">/dashboard</span></div><p>Visão geral da escola inteira com funil, categorias, comparativo de vendedores e volume.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Auditoria</strong><span class="route-chip">/auditoria</span></div><p>Fila principal: analisa comprovantes de vendas pendentes e decide entre aprovar, devolver para ajuste ou cancelar.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Alunos</strong><span class="route-chip">/alunos</span></div><p>Consulta completa dos dados e histórico do aluno em modo somente leitura.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Pós-Venda</strong><span class="route-chip">/postvenda</span></div><p>Visualiza a coluna de vendas pendentes de validação para acompanhamento da fila.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Comissões</strong><span class="route-chip">/comissoes</span></div><p>Acessa o painel de fechamento de comissões, filtros e baixa de pagamentos em lote.</p></div>
+        </div>
+      </article>
+
+      <!-- FINANCEIRO -->
+      <article class="profile-card" data-role="FINANCEIRO">
+        <div class="profile-header">
+          <div class="profile-title-wrap">
+            <span class="role-badge role-FINANCEIRO">FINANCEIRO</span>
+            <span class="current-role-tag" data-current-for="FINANCEIRO">Seu perfil atual</span>
+          </div>
+          <p class="profile-summary">Emissão de cobranças, confirmação da 1ª mensalidade, consolidação mensal e pagamento de comissões.</p>
+        </div>
+        <div class="tasks-grid">
+          <div class="task-item"><div class="task-head"><strong>Visão Geral</strong><span class="route-chip">/dashboard</span></div><p>Visão consolidada da escola com filtro de período, funil e comparativo por vendedor.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Pós-Venda · Cobrança</strong><span class="route-chip">/postvenda</span></div><p>Emite/registra boleto, devolve à Secretaria se necessário e confirma a 1ª mensalidade anexando comprovante.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Consolidado</strong><span class="route-chip">/consolidado</span></div><p>Visualiza comissão vendida por vendedor/mês (excluindo estornadas) e totais por situação, com exportação CSV.</p></div>
+          <div class="task-item"><div class="task-head"><strong>Comissões</strong><span class="route-chip">/comissoes</span></div><p>Opera o fechamento mensal (alerta a partir do dia 22), marca comissões liberadas como pagas e exporta relatório.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="empty-msg" id="emptyMsg">Nenhum item encontrado para o filtro aplicado.</div>
+
+    <h2 class="section-title">Matriz resumida de acesso por seção</h2>
+    <div class="table-wrap">
+      <table id="matrixTable">
+        <thead>
+          <tr>
+            <th>Seção</th>
+            <th>Rota</th>
+            <th>GESTOR</th>
+            <th>VENDEDOR</th>
+            <th>SECRETARIA</th>
+            <th>AUDITOR</th>
+            <th>FINANCEIRO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Visão Geral</strong></td><td class="route-chip">/dashboard</td><td><span class="tag-ok">Geral</span></td><td><span class="tag-partial">Próprias</span></td><td><span class="tag-partial">Próprias</span></td><td><span class="tag-ok">Geral</span></td><td><span class="tag-ok">Geral</span></td></tr>
+          <tr><td><strong>Nova Venda</strong></td><td class="route-chip">/vendas/novo</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td></tr>
+          <tr><td><strong>Novo Aluno</strong></td><td class="route-chip">/alunos/novo</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td></tr>
+          <tr><td><strong>Cadastro Unificado</strong></td><td class="route-chip">/cadastro-unificado</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-ok">Sim</span></td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td></tr>
+          <tr><td><strong>Alunos</strong></td><td class="route-chip">/alunos</td><td><span class="tag-ok">Completo + Editar</span></td><td><span class="tag-partial">Básico</span></td><td><span class="tag-partial">Básico</span></td><td><span class="tag-partial">Completo (leitura)</span></td><td><span class="tag-none">—</span></td></tr>
+          <tr><td><strong>Minhas Vendas</strong></td><td class="route-chip">/minhas-vendas</td><td><span class="tag-none">—</span></td><td><span class="tag-ok">Sim</span></td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td></tr>
+          <tr><td><strong>Pós-Venda</strong></td><td class="route-chip">/postvenda</td><td><span class="tag-partial">Auditoria</span></td><td><span class="tag-none">—</span></td><td><span class="tag-ok">Contrato</span></td><td><span class="tag-partial">Auditoria</span></td><td><span class="tag-ok">Boleto / 1ª mens.</span></td></tr>
+          <tr><td><strong>Auditoria</strong></td><td class="route-chip">/auditoria</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td></tr>
+          <tr><td><strong>Pré-auditoria</strong></td><td class="route-chip">/pre-auditoria</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td></tr>
+          <tr><td><strong>Carteira</strong></td><td class="route-chip">/carteira</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td></tr>
+          <tr><td><strong>Consolidado</strong></td><td class="route-chip">/consolidado</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-ok">Sim</span></td></tr>
+          <tr><td><strong>Comissões</strong></td><td class="route-chip">/comissoes</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-ok">Sim</span></td><td><span class="tag-ok">Sim</span></td></tr>
+          <tr><td><strong>Cursos</strong></td><td class="route-chip">/admin/cursos</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td></tr>
+          <tr><td><strong>Usuários</strong></td><td class="route-chip">/admin/usuarios</td><td><span class="tag-ok">Sim</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td><td><span class="tag-none">—</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const VALID_ROLES = ['GESTOR', 'VENDEDOR', 'SECRETARIA', 'AUDITOR', 'FINANCEIRO'];
+      const pills = Array.from(document.querySelectorAll('#rolePills .pill'));
+      const cards = Array.from(document.querySelectorAll('#profilesGrid .profile-card'));
+      const matrixRows = Array.from(document.querySelectorAll('#matrixTable tbody tr'));
+      const searchInput = document.getElementById('searchInput');
+      const emptyMsg = document.getElementById('emptyMsg');
+
+      let activeRole = 'TODOS';
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        let visibleCards = 0;
+
+        cards.forEach((card) => {
+          const role = card.getAttribute('data-role');
+          const roleMatch = activeRole === 'TODOS' || role === activeRole;
+
+          if (!roleMatch) {
+            card.classList.add('hidden');
+            return;
+          }
+
+          const tasks = Array.from(card.querySelectorAll('.task-item'));
+          const headerText = card.querySelector('.profile-header').textContent.toLowerCase();
+          let anyTaskVisible = false;
+
+          tasks.forEach((task) => {
+            const matchesQuery = !q || task.textContent.toLowerCase().includes(q) || headerText.includes(q);
+            task.classList.toggle('hidden', !matchesQuery);
+            if (matchesQuery) anyTaskVisible = true;
+          });
+
+          card.classList.toggle('hidden', !anyTaskVisible);
+          if (anyTaskVisible) visibleCards += 1;
+        });
+
+        matrixRows.forEach((row) => {
+          const matchesQuery = !q || row.textContent.toLowerCase().includes(q);
+          row.classList.toggle('hidden', !matchesQuery);
+        });
+
+        emptyMsg.classList.toggle('visible', visibleCards === 0);
+      }
+
+      function selectRole(role) {
+        activeRole = role;
+        pills.forEach((p) => {
+          p.classList.toggle('active', p.getAttribute('data-role') === role);
+        });
+        applyFilters();
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => selectRole(pill.getAttribute('data-role') || 'TODOS'));
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      const paramRole = (new URLSearchParams(window.location.search).get('perfil') || '').toUpperCase();
+      if (VALID_ROLES.includes(paramRole)) {
+        const badge = document.querySelector('[data-current-for="' + paramRole + '"]');
+        if (badge) badge.classList.add('visible');
+        selectRole(paramRole);
+      } else {
+        applyFilters();
+      }
+    })();
+  </script>
+</body>
+</html>
