@@ -178,9 +178,9 @@ export default function CadastroUnificado() {
         const { data, error: insertErr } = await supabase
           .from('alunos')
           .insert({
-            nome,
+            nome: nome.trim(),
             cpf: cpf.replace(/\D/g, ''),
-            email,
+            email: email.trim(),
             telefone: telefone.replace(/\D/g, '') || null,
             is_whatsapp: isWhatsapp,
             criado_por: user.id,

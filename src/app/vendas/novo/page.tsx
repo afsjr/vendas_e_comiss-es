@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { supabase, uploadFile } from '@/lib/supabase';
 import { UploadCloud, CheckCircle2, FileText, User as UserIcon, GraduationCap, DollarSign, Loader2 } from 'lucide-react';
 import DashboardLayout from '@/components/DashboardLayout';
+import { ordenarAlunosPorNome } from '@/lib/alunos';
 
 export default function NovaVenda() {
   const { user, loading: userLoading } = useUser();
@@ -35,7 +36,7 @@ export default function NovaVenda() {
         supabase.from('alunos_resumo').select('id, nome').order('nome')
       ]);
       if (cData) setCursos(cData);
-      if (aData) setAlunos(aData);
+      if (aData) setAlunos(ordenarAlunosPorNome(aData));
     };
     fetchData();
   }, []);

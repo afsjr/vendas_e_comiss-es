@@ -31,15 +31,20 @@ export default function NovoAluno() {
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
+    const nomeLimpo = nome.trim();
+    if (!nomeLimpo) {
+      alert('Informe o nome do aluno.');
+      return;
+    }
     if (!isValidCpf(cpf)) {
       setCpfError('CPF inválido');
       return;
     }
     setLoading(true);
     const { data, error } = await supabase.from('alunos').insert({
-      nome,
+      nome: nomeLimpo,
       cpf: cpf.replace(/\D/g, ''),
-      email,
+      email: email.trim(),
       telefone: telefone.replace(/\D/g, '') || null,
       is_whatsapp: isWhatsapp,
       criado_por: user.id,

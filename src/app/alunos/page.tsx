@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { AlertTriangle, Loader2, Search, Users } from 'lucide-react';
 import DashboardLayout from '@/components/DashboardLayout';
 import { formatCpf, isValidCpf } from '@/lib/cpf';
+import { ordenarAlunosPorNome } from '@/lib/alunos';
 
 interface Aluno {
   id: string;
@@ -36,7 +37,7 @@ export default function AlunosPage() {
         supabase.from('perfis').select('id, email'),
       ]);
       if (aError) setError('Não foi possível carregar os alunos.');
-      setAlunos((aData as Aluno[]) || []);
+      setAlunos(ordenarAlunosPorNome((aData as Aluno[]) || []));
       const map: Record<string, string> = {};
       (pData || []).forEach((p: any) => { map[p.id] = p.email; });
       setUsuarios(map);
@@ -46,12 +47,14 @@ export default function AlunosPage() {
 
   const filtrados = useMemo(() => {
     const termo = busca.trim().toLowerCase();
-    if (!termo) return alunos;
-    return alunos.filter((a) =>
-      a.nome?.toLowerCase().includes(termo) ||
-      (a.email || '').toLowerCase().includes(termo) ||
-      a.cpf.includes(termo.replace(/\D/g, '')),
-    );
+    const lista = !termo
+      ? alunos
+      : alunos.filter((a) =>
+          a.nome?.toLowerCase().includes(termo) ||
+          (a.email || '').toLowerCase().includes(termo) ||
+          a.cpf.includes(termo.replace(/\D/g, '')),
+        );
+    return ordenarAlunosPorNome(lista);
   }, [alunos, busca]);
 
   if (userLoading || loading) {
